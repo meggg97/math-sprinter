@@ -1249,7 +1249,81 @@
                 padding: 0.625rem 0.375rem;
             }
         }
+/* Below-the-fold SEO & FAQ */
+.seo-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 0.5rem;
+}
 
+.seo-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+.seo-card h2,
+.faq-card h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.125rem;
+    font-weight: 800;
+    color: var(--text-main);
+    letter-spacing: -0.015em;
+}
+
+.seo-card p {
+    margin: 0;
+    font-size: 0.9375rem;
+    color: var(--text-muted);
+}
+
+.tier-list {
+    margin: 0.75rem 0 0;
+    padding-left: 1.125rem;
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+}
+
+.tier-list strong {
+    color: var(--text-main);
+}
+
+.faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.faq-item {
+    border: 1px solid var(--border-light);
+    border-radius: 1rem;
+    padding: 0.875rem 1rem;
+    background-color: var(--bg-page);
+}
+
+.faq-item summary {
+    font-weight: 700;
+    font-size: 0.9375rem;
+    color: var(--text-main);
+    cursor: pointer;
+    list-style: none;
+}
+
+.faq-item p {
+    margin: 0.5rem 0 0;
+    font-size: 0.875rem;
+    color: var(--text-muted);
+}
+
+@media (min-width: 640px) {
+    .seo-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
     </style>
 </head>
 <body>
@@ -1374,6 +1448,46 @@
                     </button>
                 </div>
             </div>
+        <div class="seo-section" aria-label="About MathSprinter">
+    <div class="seo-grid">
+        <article class="card seo-card">
+            <h2>How MathSprinter Works</h2>
+            <p>
+                MathSprinter is a free, browser-based mental math trainer built for fast repetition across addition, subtraction, multiplication, and division. Answers auto-submit the moment you type the right number, with an optional touch keypad and skip button so you keep momentum.
+            </p>
+        </article>
+
+        <article class="card seo-card">
+            <h2>Difficulty Tiers &amp; Daily Sprint</h2>
+            <p>
+                Pick a custom drill or play the seeded Daily Global Challenge (10 mixed questions that reset every day).
+            </p>
+            <ul class="tier-list">
+                <li><strong>Warmup:</strong> 1-digit focus for building baseline recall.</li>
+                <li><strong>Sprinter:</strong> 2-digit standard drills for everyday speed.</li>
+                <li><strong>Pro Elite:</strong> Larger numbers for test and interview prep.</li>
+            </ul>
+        </article>
+    </div>
+
+    <article class="card faq-card">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+            <details class="faq-item">
+                <summary>Is my sprint history saved to an account?</summary>
+                <p>No. Completed sprints, operation accuracy, and pace metrics stay locally in your browser via <code>localStorage</code>, and you can reset them anytime in Stats.</p>
+            </details>
+            <details class="faq-item">
+                <summary>Why is the Daily Challenge the same for everyone?</summary>
+                <p>It uses a deterministic daily seed so friends or study groups can compare accuracy and total sprint time on the exact same 10 problems.</p>
+            </details>
+            <details class="faq-item">
+                <summary>Who is this speed test useful for?</summary>
+                <p>Students sharpening core arithmetic, GMAT/GRE or quant-style screening prep, and anyone practicing mental estimation without ads or sign-ups.</p>
+            </details>
+        </div>
+    </article>
+</div>
         </section>
 
         <!-- ========================================== -->
